@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://tianxingwu.github.io/pages/WorldFlow/">
+  <title>WorldFlow · States Before Pixels</title>
+  <meta name="description" content="WorldFlow generates video in two complementary spaces. Native V-JEPA 2.1 representations capture scene structure and motion. A generative renderer synthesizes visual detail in VAE latent space.">
+  <meta name="citation_title" content="States Before Pixels: Large-scale Text-to-Video Generation in Representation Space">
+  <meta name="citation_author" content="Tianxing Wu">
+  <meta name="citation_author" content="Yuanzheng Ci">
+  <meta name="citation_author" content="Kaixin Ding">
+  <meta name="citation_author" content="Xin Tao">
+  <meta name="citation_author" content="Pengfei Wan">
+  <meta name="citation_author" content="Ziwei Liu">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:url" content="https://tianxingwu.github.io/pages/WorldFlow/">
+  <meta property="og:title" content="WorldFlow · States Before Pixels">
+  <meta property="og:description" content="Large-scale Text-to-Video Generation in Representation Space">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tianxingwu.github.io/pages/WorldFlow/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A text prompt leads to a green PCA view of the generated state and a matching video of an astronaut.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tianxingwu.github.io/pages/WorldFlow/assets/share.jpg">
+  <link rel="icon" href="assets/brand/WorldFlow.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/brand/favicon.ico">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      #film-player,.diagram-switch,.film-tools,.phase-info,.feature-video .glass,.menu,nav,.inline-action,.affinity-controls,#orbit-gallery,.cloud-paging,#checkpoint .transport,.chart-panel,
+      .wall-controls,.wall-footer,#editing,#beyond,#copy-cite,.hero-links button{display:none}
+      .feature-video canvas,.volume canvas{visibility:hidden}
+      .toy-picker,.toy-grid img:not([src]),.heat img:not([src]){display:none}
+      #inference,.scores{display:none}
+      #checkpoint .pair{display:none}
+      .cloud-poster{width:100%;height:auto;border-radius:12px}
+      .flow-stage button{pointer-events:none}
+    </style>
+  </noscript>
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="page.js"></script>
+  <script defer src="assets/states.js"></script>
+  <script defer src="assets/study/checkpoints.js"></script>
+  <script defer src="assets/study/diagram.js"></script>
+  <script defer src="geometry.js"></script>
+  <script defer src="assets/clouds/gallery.js"></script>
+  <script defer src="cloud.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11z"/><path d="M14 2.5v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.6 4.42A1.48 1.48 0 0 1 7.83 3.1l12.46 7.56a1.56 1.56 0 0 1 0 2.68L7.83 20.9a1.48 1.48 0 0 1-2.23-1.32Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5.4" y="4" width="4.6" height="16" rx="1.1"/><rect x="14" y="4" width="4.6" height="16" rx="1.1"/></g></symbol>
+    <symbol id="i-cite" viewBox="0 0 24 24"><path d="M9.5 6.4H4v6h5.5c0 3.2-1.2 5.2-4 6.2m14.5-12.2h-5.5v6H20c0 3.2-1.2 5.2-4 6.2" stroke-width="2.2"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="m5.5 18.5 13-13m-11 0h11v11"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5m7-10 5 5-5 5" stroke-width="2.1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M4 15H3V5a2 2 0 0 1 2-2h10v1.3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></symbol>
+    <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.9"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-single" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4M12 4v3m0 10v3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <a href="#method" class="skip-link">Skip to method</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#overview" aria-label="WorldFlow home">
+        <img width="32" height="32" src="assets/brand/WorldFlow.svg" alt=""><span>World<span>Flow</span></span>
+      </a>
+      <nav id="navigation" aria-label="On this page">
+        <a href="#overview">Overview</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#method">Method</a>
+        <a href="#geometry">Training</a>
+        <a href="#editing">Re-rendering</a>
+        <a href="#beyond">Beyond RGB</a>
+        <a href="#clouds">Point clouds</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <div class="mast-actions">
+        <a class="paper-link" role="link" aria-disabled="true">Paper <svg class="icon"><use href="#i-jump"/></svg></a>
+        <button type="button" class="round menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="hero">
+        <div class="stream stream-left" aria-hidden="true"></div><div class="stream stream-right" aria-hidden="true"></div>
+        <div class="intro wrap">
+          <h1 id="title"><span>States</span> Before Pixels</h1>
+          <p class="paper-title"><span>Large-scale Text-to-Video Generation in Representation Space</span></p>
+          <div class="byline">
+            <p class="authors">
+              <span><a href="https://tianxingwu.github.io/" target="_blank" rel="noopener noreferrer">Tianxing Wu</a><sup>1,2,<button class="author-star" type="button" aria-label="This work was conducted during the author’s internship at KlingAI." aria-controls="internship" aria-expanded="false">†</button></sup></span>
+              <span><a href="https://yuanzheng.ci/" target="_blank" rel="noopener noreferrer">Yuanzheng Ci</a><sup>2</sup></span>
+              <span><a href="https://kxding.github.io/" target="_blank" rel="noopener noreferrer">Kaixin Ding</a><sup>2,3</sup></span>
+              <span><a href="https://www.xtao.website/" target="_blank" rel="noopener noreferrer">Xin Tao</a><sup>2,<button class="author-star" type="button" aria-label="Project lead." aria-controls="internship" aria-expanded="false">‡</button></sup></span>
+              <span>Pengfei Wan<sup>2</sup></span>
+              <span><a href="https://liuziwei7.github.io/" target="_blank" rel="noopener noreferrer">Ziwei Liu</a><sup>1,<button class="author-star" type="button" aria-label="Corresponding author." aria-controls="internship" aria-expanded="false">✉</button></sup></span>
+            </p>
+            <span id="internship" role="tooltip" hidden></span>
+            <p class="affiliations"><span><sup>1</sup>Nanyang Technological University</span><span><sup>2</sup>KlingAI Research</span><span><sup>3</sup>The University of Hong Kong</span></p>
+          </div>
+          <div class="hero-links">
+            <a class="button primary" role="link" aria-disabled="true"><svg class="icon"><use href="#i-file"/></svg>Paper</a>
+            <a class="button" href="https://github.com/KlingAIResearch/WorldFlow" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path stroke="none" fill="#24292E" fill-rule="evenodd" d="M16 0C7.16 0 0 7.16 0 16C0 23.08 4.58 29.06 10.94 31.18C11.74 31.32 12.04 30.84 12.04 30.42C12.04 30.04 12.02 28.78 12.02 27.44C8 28.18 6.96 26.46 6.64 25.56C6.46 25.1 5.68 23.68 5 23.3C4.44 23 3.64 22.26 4.98 22.24C6.24 22.22 7.14 23.4 7.44 23.88C8.88 26.3 11.18 25.62 12.1 25.2C12.24 24.16 12.66 23.46 13.12 23.06C9.56 22.66 5.84 21.28 5.84 15.16C5.84 13.42 6.46 11.98 7.48 10.86C7.32 10.46 6.76 8.82 7.64 6.62C7.64 6.62 8.98 6.2 12.04 8.26C13.32 7.9 14.68 7.72 16.04 7.72C17.4 7.72 18.76 7.9 20.04 8.26C23.1 6.18 24.44 6.62 24.44 6.62C25.32 8.82 24.76 10.46 24.6 10.86C25.62 11.98 26.24 13.4 26.24 15.16C26.24 21.3 22.5 22.66 18.94 23.06C19.52 23.56 20.02 24.52 20.02 26.02C20.02 28.16 20 29.88 20 30.42C20 30.84 20.3 31.34 21.1 31.18C27.42 29.06 32 23.06 32 16C32 7.16 24.84 0 16 0V0Z"/></svg>GitHub</a>
+            <button type="button" class="button" data-film="0" aria-controls="video"><svg class="icon"><use href="#i-play"/></svg>Watch video</button>
+            <noscript><a class="button" href="assets/media/worldflow-film.mp4">Watch video</a></noscript>
+            <a class="button" href="#citation"><svg class="icon"><use href="#i-cite"/></svg>BibTeX</a>
+          </div>
+        </div>
+      </div>
+      <figure id="teaser" class="wrap" aria-label="From text to a generated world state to rendered video">
+        <div class="film-frame dark">
+          <div class="flow-stage">
+            <div class="flow-prompt">
+              <div class="kicker">Text prompt<span class="small-note"> · Both stages</span></div>
+              <div class="prompt-lines"><q id="feature-text">An astronaut clad in a pristine white spacesuit … floats through space.</q></div>
+              <span class="prompt-use">Used in both stages</span>
+            </div>
+            <svg class="connector inbound" viewBox="0 0 80 24" aria-hidden="true"><path d="M3 12h73m-9-8 9 8-9 8"/><circle r="2.5" cx="4" cy="12"/></svg>
+            <div class="feature-state">
+              <h2><span>01</span> Generate world states <span class="phase-space">in representation space</span></h2>
+              <button class="volume" type="button" aria-label="Expand the world state and video" aria-haspopup="dialog">
+                <img src="assets/stills/state-cover.png" width="856" height="535" fetchpriority="high" alt="">
+                <canvas width="1248" height="780" aria-label="Time slices of the generated V-JEPA state, colored by the first principal component"></canvas>
+              </button>
+              <a class="phase-info" href="#pipeline" title="See how the two stages work"><span>V-JEPA 2.1</span><span>·</span><span id="state-label">PCA</span><svg class="icon"><use href="#i-down"/></svg></a>
+            </div>
+            <svg class="connector outbound" viewBox="0 0 80 24" aria-hidden="true"><path d="M3 12h73m-9-8 9 8-9 8"/><circle r="2.5" cx="4" cy="12"/></svg>
+            <div class="feature-video">
+              <h2><span>02</span> Render appearance <span class="phase-space">in VAE space</span></h2>
+              <button type="button" aria-label="Inspect the corresponding video and state" aria-haspopup="dialog">
+                <img src="assets/stills/v31.jpg" fetchpriority="high" alt="An astronaut in a white spacesuit floats among the stars.">
+                <canvas width="768" height="448" aria-hidden="true" hidden></canvas>
+                <span class="glass"><svg class="icon"><use href="#i-expand"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="film-tools">
+            <div class="transport"></div>
+            <div class="pager">
+              <button type="button" class="glass" id="feature-prev" aria-label="Previous example"><svg class="icon"><use href="#i-left"/></svg></button>
+              <span id="feature-count" class="page-count">01 / 06</span>
+              <button type="button" class="glass" id="feature-next" aria-label="Next example"><svg class="icon"><use href="#i-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <div class="summary">
+        <p>Given a text prompt, <b>WorldFlow</b> generates world states in <a href="#similarity">native V-JEPA 2.1 representation space</a> that capture scene structure and motion. A second model then renders the appearance of this state in <a href="#pipeline">VAE latent space</a>.</p>
+        <details class="abstract">
+          <summary>Abstract <svg class="icon"><use href="#i-down"/></svg></summary>
+          <div>
+            <p>Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges.</p>
+            <p>In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction.</p>
+            <p>To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find that by conducting Riemannian flow matching on the native representation manifold with v-prediction, high-dimensional video representations can be effectively modeled without introducing additional compression. Extensive experiments demonstrate that WorldFlow achieves high-quality text-to-video generation. Beyond RGB, the same generated world states can be readily rendered into well-aligned multimodal outputs such as depth, optical flow, segmentation, and human pose. These results demonstrate the feasibility of generating unified world states containing appearance, semantics, geometry, and dynamics within a shared representation.</p>
+          </div>
+        </details>
+      </div>
+      <section class="project-film wrap" id="video" aria-label="Demo Video">
+        <div id="film-player" class="dark">
+          <div class="film-screen">
+            <video id="film-video" preload="none" playsinline controls aria-label="WorldFlow Demo Video with music and on-screen explanations"></video>
+            <button type="button" class="film-cover" aria-label="Play Demo Video, 4 minutes 56 seconds" aria-controls="film-video">
+              <img src="assets/stills/film.jpg" loading="lazy" decoding="async" width="1280" height="720" alt="">
+              <span class="cover-caption"><span class="cover-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>Demo Video</span>
+              <span class="cover-duration">04:56</span>
+            </button>
+          </div>
+          <div class="film-chapters" role="group" aria-label="Video chapters">
+            <button data-time="0"><span>00:00</span>Opening</button>
+            <button data-time="58"><span>00:58</span>Two spaces</button>
+            <button data-time="71"><span>01:11</span>Two stages</button>
+            <button data-time="88"><span>01:28</span>Training</button>
+            <button data-time="123"><span>02:03</span>Results</button>
+            <button data-time="171.583"><span>02:51</span>Analysis</button>
+            <button data-time="193.583"><span>03:13</span>Editing</button>
+            <button data-time="214.083"><span>03:34</span>Multimodal</button>
+            <button data-time="250.083"><span>04:10</span>Point clouds</button>
+            <button data-time="283.583"><span>04:43</span>Easter egg</button>
+          </div>
+        </div>
+        <noscript><a class="button" href="assets/media/worldflow-film.mp4">Watch Demo Video · 04:56</a></noscript>
+      </section>
+    </section>
+
+    <section id="gallery" class="chapter wrap" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <div><h2 id="gallery-title">Open-domain video generation</h2>
+          <p>Explore <span id="example-count"></span> generated videos. Switch to PCA to see a projection of each video’s underlying representations.</p>
+        </div>
+        <div class="wall-controls">
+          <div class="segmented" role="group" aria-label="Gallery view">
+            <button type="button" data-wall="state" aria-pressed="false">PCA</button>
+            <button type="button" data-wall="compare" aria-pressed="false"><svg class="icon"><use href="#i-split"/></svg>Split</button>
+            <button type="button" data-wall="rgb" aria-pressed="true">Videos</button>
+          </div>
+          <button type="button" class="round" aria-label="Pause gallery" id="wall-play"></button>
+        </div>
+      </div>
+      <div id="wall" class="wall"></div>
+      <noscript>
+        <img width="1296" height="504" style="max-width:100%;height:auto" loading="lazy" src="assets/stills/gallery-1.jpg" alt="Six generated examples, including an astronaut, a watercolor dog, and two people dancing in the rain.">
+        <p>Interactive state comparisons require JavaScript. <a class="inline-video" href="assets/media/worldflow-film.mp4#t=123">Watch the results in the film.</a></p>
+      </noscript>
+      <div class="wall-footer">
+        <p>768 × 448 &nbsp;·&nbsp; 24 fps &nbsp;·&nbsp; 5 seconds</p>
+        <div class="pager">
+          <button class="round" aria-label="Previous gallery page" type="button" id="wall-prev"><svg class="icon"><use href="#i-left"/></svg></button>
+          <span class="page-count" id="wall-count" aria-live="polite"></span>
+          <button class="round" aria-label="Next gallery page" type="button" id="wall-next"><svg class="icon"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="bench">
+        <div>
+          <h3>VBench results</h3>
+          <p>Trained on over 4 million videos, WorldFlow achieves the highest semantic score among the seven models we evaluated.</p>
+        </div>
+        <dl>
+          <div><dt>Semantic</dt><dd>83.00</dd></div>
+          <div><dt>Quality</dt><dd>84.97</dd></div>
+          <div><dt>Overall</dt><dd>84.58</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="method" aria-labelledby="method-title">
+      <article id="similarity">
+        <div class="section-head">
+          <div>
+            <h2 id="method-title">Why two spaces?</h2>
+            <p><abbr title="Vision foundation model">VFM</abbr> features focus on object-level semantics, while VAE latents focus on color and texture.</p>
+          </div>
+          <button class="inline-action" type="button" data-film="58"><svg class="icon"><use href="#i-play"/></svg>Watch the explanation</button>
+        </div>
+        <div class="affinity-controls">
+          <div class="segmented" role="group" aria-label="Feature comparison">
+            <button type="button" data-study="cats" aria-pressed="true">Cats</button>
+            <button type="button" data-study="stripes" aria-pressed="false">Stripes</button>
+            <button type="button" data-study="chairs" aria-pressed="false">Chairs</button>
+            <button type="button" data-study="vases" aria-pressed="false">Vases</button>
+            <button type="button" data-study="time" aria-pressed="false">Across time</button>
+          </div>
+          <div class="heat-key">Cosine similarity <span>Low</span> <i></i> High</div>
+        </div>
+        <div class="heat-grid">
+          <figure><div class="heat"><img data-src="assets/study/cats-frame.jpg" alt="A white cat and a black cat sit beside a white blanket." loading="lazy"><noscript><img src="assets/study/cats-frame.jpg" alt="A white cat and a black cat sit beside a white blanket." loading="lazy"></noscript><span class="query-dot"></span></div><figcaption id="query-label">Query patch</figcaption></figure>
+          <figure><div class="heat"><img data-src="assets/study/cats-native.jpg" loading="lazy" alt="Native V-JEPA features respond to both cats."><noscript><img src="assets/study/cats-native.jpg" loading="lazy" alt="Native V-JEPA features respond to both cats."></noscript></div><figcaption>V&#8209;JEPA&nbsp;2.1</figcaption></figure>
+          <figure><div class="heat"><img data-src="assets/study/cats-vae.jpg" loading="lazy" alt="VAE features respond to the white cat and blanket."><noscript><img src="assets/study/cats-vae.jpg" loading="lazy" alt="VAE features respond to the white cat and blanket."></noscript></div><figcaption>LTX VAE</figcaption></figure>
+          <figure><div class="heat"><img data-src="assets/study/cats-compressed.jpg" loading="lazy" alt="Compression weakens the response to the black cat."><noscript><img src="assets/study/cats-compressed.jpg" loading="lazy" alt="Compression weakens the response to the black cat."></noscript></div><figcaption>Compressed V&#8209;JEPA</figcaption></figure>
+        </div>
+        <div id="affinity-time" hidden>
+          <span>Compare the query with</span>
+          <div class="frame-options" role="group" aria-label="Compare the frame 32 query across time"></div>
+        </div>
+        <p class="map-foot" id="finding" aria-live="polite">In V-JEPA space, a patch of the white cat’s fur matches the black cat more closely than the white blanket. In VAE space, the blanket is the closer match. Compressing V-JEPA features for reconstruction makes the similarity map look more like the VAE’s.</p>
+      </article>
+
+      <article class="study" id="pipeline" aria-labelledby="pipeline-title">
+        <div class="section-head">
+          <div>
+            <h2 id="pipeline-title">WorldFlow architecture</h2>
+            <p>To preserve V-JEPA’s semantic structure, the state generator models its final-layer tokens without extra pooling or compression. A second flow model adds color and texture to the generated scene.</p>
+          </div>
+          <div class="segmented diagram-switch" role="tablist" aria-label="WorldFlow architecture views">
+            <button type="button" role="tab" id="tab-inference" aria-controls="inference" aria-selected="true">Inference</button>
+            <button type="button" role="tab" id="tab-detailed" aria-controls="architecture" aria-selected="false" tabindex="-1">Detailed</button>
+          </div>
+        </div>
+        <div id="inference" class="diagram inference" role="tabpanel" aria-labelledby="tab-inference"></div>
+        <div id="architecture" class="diagram" role="tabpanel" aria-labelledby="tab-detailed" hidden>
+          <div class="diagram-detail">
+            <img width="2480" height="988" data-src="assets/study/architecture.png" alt="The state generator denoises state tokens. In the visual renderer, projected state tokens and noisy VAE latents share a joint self-attention layer. Dashed paths show training only.">
+            <a href="#geometry" class="detail-generator" aria-label="Stage 1 · State generator"></a>
+            <a href="#editing" class="detail-renderer" aria-label="Stage 2 · Visual renderer"></a>
+          </div>
+        </div>
+        <div class="inference-actions">
+          <button class="inline-action" type="button" data-film="71" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>Watch both stages</button>
+          <button class="inline-action" type="button" id="diagram-zoom" aria-controls="inference" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg><span>Zoom in</span></button>
+        </div>
+        <noscript><p>Text and spherical noise → <a href="#geometry">Stage 1 · State generator</a> → V-JEPA representations<br>Representations, text and Gaussian noise → <a href="#editing">Stage 2 · Visual renderer</a> → VAE latents → RGB video</p></noscript>
+      </article>
+    </section>
+
+    <section class="chapter wrap training" id="geometry" aria-labelledby="training-title">
+      <div class="section-head">
+        <div>
+          <h2 id="training-title">Training in native representation space</h2>
+          <p>A five-second clip yields over 5,000 V-JEPA tokens with 1,664 channels each. We study how flow geometry and the prediction target affect training in this high-dimensional space.</p>
+        </div>
+        <button class="inline-action" type="button" data-film="88" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>Watch the experiment</button>
+      </div>
+      <div class="training-body">
+        <div class="training-text">
+          <div id="flow-paths" role="img" aria-label="Illustration of two interpolation paths. The straight Euclidean path cuts through the sphere. The Riemannian path follows a geodesic on its surface."></div>
+          <p>After layer normalization, V-JEPA tokens lie on a hypersphere. Euclidean flow matching connects noise and data with a straight line that cuts through the sphere. Riemannian flow matching follows its surface.</p>
+          <p>Predicting the clean token (<i>x</i>) improves Euclidean flow matching. <b>Riemannian flow matching with velocity prediction (<i>v</i>)</b> achieves the lowest FVD at every checkpoint.</p>
+        </div>
+        <figure class="chart-panel">
+          <div class="chart-head"><b>Validation FVD ↓</b>
+            <div class="segmented" role="group" aria-label="Chart scale">
+              <button type="button" data-plot="all" aria-pressed="true">All four</button>
+              <button type="button" data-plot="detail" aria-pressed="false">Close-up</button>
+            </div>
+          </div>
+          <div id="plot" class="plot"></div>
+          <div class="legend" aria-live="polite"></div>
+          <figcaption id="plot-note"></figcaption>
+        </figure>
+      </div>
+      <div id="checkpoint">
+        <div class="checkpoint-head"><h3>Same prompt, 50k training steps</h3><span>Both models use velocity prediction.</span></div>
+        <div class="pair">
+          <figure><canvas width="768" height="448" aria-label="Euclidean flow matching sample, 50k steps"></canvas><span class="tag tag-left">Euclidean · <i>v</i></span></figure>
+          <figure><canvas width="768" height="448" aria-label="Riemannian flow matching sample, 50k steps"></canvas><span class="tag tag-left">Riemannian · <i>v</i></span></figure>
+        </div>
+        <noscript><img src="assets/stills/checkpoint.jpg" width="1536" alt="Euclidean and Riemannian flow matching at 50k steps, both with velocity prediction."></noscript>
+        <div class="transport"></div>
+      </div>
+      <details id="toy" class="toy">
+        <summary><span><b>Toy experiment</b><span>A 2D spiral in 16 to 1,024 dimensions</span></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="toy-body">
+          <div class="toy-setup">
+            <p>We embed the same spiral on a hypersphere in <i>D</i> dimensions and map samples back to 2D. All four settings use the same five-layer MLP and velocity loss.</p>
+            <div class="toy-picker">
+              <label id="dimension-label" for="dimension">Ambient dimension <i>D</i></label>
+              <input id="dimension" type="range" min="0" max="4" step="1" value="4" aria-valuetext="1,024" aria-controls="toy-results">
+              <div class="dimension-ticks" role="group" aria-labelledby="dimension-label">
+                <button type="button" data-dimension="16" aria-pressed="false">16</button>
+                <button type="button" data-dimension="32" aria-pressed="false">32</button>
+                <button type="button" data-dimension="64" aria-pressed="false">64</button>
+                <button type="button" data-dimension="512" aria-pressed="false">512</button>
+                <button type="button" data-dimension="1024" aria-pressed="true">1,024</button>
+              </div>
+            </div>
+          </div>
+          <p id="toy-error" role="alert" hidden>Couldn’t load these samples. Select the dimension again to retry.</p>
+          <div class="toy-grid" id="toy-results" role="group" aria-label="Samples in 1024 dimensions, projected back to 2D">
+            <div class="toy-reference">
+              <h4>Ground truth</h4>
+              <figure><img loading="lazy" width="560" height="434" data-toy="truth" data-src="assets/study/toy/1024-truth.png" alt="The original 2D spiral."><noscript><img loading="lazy" width="560" height="434" src="assets/study/toy/1024-truth.png" alt="The original 2D spiral."></noscript></figure>
+            </div>
+            <div class="toy-flow rfm">
+              <h4>Riemannian flow matching</h4>
+              <figure><img loading="lazy" width="560" height="434" data-toy="rfm-v" data-src="assets/study/toy/1024-rfm-v.png" alt="Riemannian samples with velocity prediction."><noscript><img loading="lazy" width="560" height="434" src="assets/study/toy/1024-rfm-v.png" alt="Riemannian samples with velocity prediction."></noscript><figcaption><i>v</i>-prediction</figcaption></figure>
+              <figure><img loading="lazy" width="560" height="434" data-toy="rfm-x" data-src="assets/study/toy/1024-rfm-x.png" alt="Riemannian samples with clean data prediction."><noscript><img loading="lazy" width="560" height="434" src="assets/study/toy/1024-rfm-x.png" alt="Riemannian samples with clean data prediction."></noscript><figcaption><i>x</i>-prediction</figcaption></figure>
+            </div>
+            <div class="toy-flow efm">
+              <h4>Euclidean flow matching</h4>
+              <figure><img loading="lazy" width="560" height="434" data-toy="efm-v" data-src="assets/study/toy/1024-efm-v.png" alt="Euclidean samples with velocity prediction."><noscript><img loading="lazy" width="560" height="434" src="assets/study/toy/1024-efm-v.png" alt="Euclidean samples with velocity prediction."></noscript><figcaption><i>v</i>-prediction</figcaption></figure>
+              <figure><img loading="lazy" width="560" height="434" data-toy="efm-x" data-src="assets/study/toy/1024-efm-x.png" alt="Euclidean samples with clean data prediction."><noscript><img loading="lazy" width="560" height="434" src="assets/study/toy/1024-efm-x.png" alt="Euclidean samples with clean data prediction."></noscript><figcaption><i>x</i>-prediction</figcaption></figure>
+            </div>
+          </div>
+          <p class="toy-finding"><span data-observation aria-live="polite">With Euclidean v-prediction, the spiral is tighter than the gray reference curve.</span> Switching to <i>x</i>-prediction helps. On the hypersphere, both targets recover the spiral. <b>Riemannian <i>v</i>-prediction</b> is the most consistent across dimensions.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="chapter wrap" id="editing" aria-labelledby="editing-title">
+      <div class="section-head">
+        <div><h2 id="editing-title">Do pixels follow states?</h2>
+          <p>The generated state determines the scene structure. The rendering prompt refines color and texture. Turn off either input to see what changes.</p>
+        </div>
+      </div>
+      <div id="condition" class="condition">
+        <div class="conditions">
+          <div class="kicker">Renderer inputs</div>
+          <div class="switches">
+            <button type="button" role="switch" aria-checked="true" id="state-switch"><span>World state</span><span class="toggle"></span></button>
+            <button type="button" role="switch" aria-checked="true" id="prompt-switch"><span>Text prompt</span><span class="toggle"></span></button>
+          </div>
+          <div class="cat-answer" aria-live="polite"><h3></h3><p></p></div>
+          <button type="button" class="inline-action" id="cat-reset"><svg class="icon"><use href="#i-refresh"/></svg>Reset inputs</button>
+        </div>
+        <figure>
+          <canvas width="768" height="448" aria-label="Generated output for the selected renderer inputs"></canvas>
+          <div class="transport"></div>
+        </figure>
+      </div>
+      <div class="condition-study">
+        <div>
+          <h4>Mean DINO similarity to the original</h4>
+          <p>For each of 100 prompts, we compare the result with the original video rendered using both inputs and the same seed.</p>
+        </div>
+        <div class="scores" role="group" aria-label="Compare ablations with the original. Select a condition to view the corresponding result.">
+          <button data-condition="1" type="button" style="--score:98%"><span>State only</span><b>0.98</b><i></i></button>
+          <button data-condition="2" type="button" style="--score:36%"><span>Prompt only</span><b>0.36</b><i></i></button>
+          <button data-condition="3" type="button" style="--score:7%"><span>Neither</span><b>0.07</b><i></i></button>
+        </div>
+      </div>
+      <article class="study" id="styles">
+        <div class="section-head">
+          <div><h3>Change the prompt, keep the motion</h3><p>We keep the generated state fixed and change only the rendering prompt. This lets us edit color, material, style and lighting without additional training.</p></div>
+          <div class="segmented" id="edit-tabs" role="group" aria-label="Appearance editing subject"></div>
+        </div>
+        <div id="edit-grid" class="edit-grid"></div>
+        <div class="transport"></div>
+      </article>
+    </section>
+
+    <section class="chapter wrap" id="beyond" aria-labelledby="beyond-title">
+      <div class="section-head">
+        <div><h2 id="beyond-title">Beyond RGB</h2>
+          <p>Does the generated state contain scene information beyond appearance? We adapt the renderer to predict depth, optical flow, segmentation and pose from the same state without a text prompt.</p>
+        </div>
+        <button class="inline-action" type="button" data-film="214.083"><svg class="icon"><use href="#i-play"/></svg>Watch Beyond RGB</button>
+      </div>
+      <div id="probe">
+        <div class="probe-left">
+          <div id="probe-compare" class="compare" style="--pos:30%">
+            <canvas width="768" height="448" aria-label="RGB and another output rendered from a shared state"></canvas>
+            <span class="tag tag-left">RGB</span><span class="tag tag-right">Depth</span>
+            <div class="seam" aria-hidden="true"><span><svg class="icon"><use href="#i-chevrons"/></svg></span></div>
+            <input class="split-input" type="range" min="0" max="100" value="30" aria-label="RGB share of comparison">
+          </div>
+          <div class="transport"></div>
+        </div>
+        <div class="probe-right">
+          <div class="probe-state"><canvas width="168" height="98" aria-label="Current world state projection"></canvas><div><div class="kicker">Shared state</div><h3 id="probe-title">After dark</h3></div></div>
+          <p id="probe-note"></p>
+          <div class="tracks" id="probe-tracks" role="group" aria-label="Rendering to compare with RGB"></div>
+          <div class="probe-sequence">
+            <div class="probe-row">
+              <span id="probe-count" class="page-count"></span>
+              <button type="button" class="auto-scenes" id="probe-auto" aria-pressed="true" aria-controls="probe-rail">Auto-advance<span aria-hidden="true"></span></button>
+            </div>
+            <div class="sample-rail" id="probe-rail" role="group" aria-label="Select scene"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clouds" class="chapter wrap" aria-labelledby="clouds-title">
+      <div class="section-head">
+        <div><h2 id="clouds-title">Dynamic point clouds</h2>
+          <p>We project RGB and relative depth into 3D for each frame. Open a scene marked <b>Interactive</b> to drag the camera and switch how the points are colored.</p>
+        </div>
+        <div class="cloud-paging">
+          <div class="pager" role="group" aria-label="Point cloud gallery pages">
+            <button class="round" type="button" id="orbits-prev" aria-label="Previous point cloud page"><svg class="icon"><use href="#i-left"/></svg></button>
+            <span class="page-count" id="orbits-page" aria-live="polite"></span>
+            <button class="round" type="button" id="orbits-next" aria-label="Next point cloud page"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+          <button id="orbit-toggle" type="button" class="round" aria-label="Pause point cloud gallery"></button>
+        </div>
+      </div>
+      <noscript><img class="cloud-poster" src="assets/stills/orbits-1.jpg" loading="lazy" alt="Nine point clouds from generated videos."></noscript>
+      <div id="orbit-gallery" role="group" aria-label="Dynamic point cloud gallery"></div>
+      <div class="study-foot">
+        <p>These views use an assumed 60° horizontal field of view. Turning the camera reveals gaps behind occluded surfaces.</p>
+        <button class="inline-action" type="button" data-film="250.083"><svg class="icon"><use href="#i-play"/></svg>Watch the sequence</button>
+      </div>
+    </section>
+
+    <section class="chapter wrap" id="citation" aria-labelledby="citation-title">
+      <div class="section-head">
+        <h2 id="citation-title">Citation</h2>
+        <button type="button" class="button" id="copy-cite"><svg class="icon"><use href="#i-copy"/></svg>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex">@misc{wu2026states,
+  title  = {States Before Pixels: Large-scale Text-to-Video Generation in Representation Space},
+  author = {Wu, Tianxing and Ci, Yuanzheng and Ding, Kaixin and Tao, Xin and Wan, Pengfei and Liu, Ziwei},
+  year   = {2026}
+}</code></pre>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><img width="27" height="27" src="assets/brand/WorldFlow.svg" alt=""><span>World<span>Flow</span></span></a>
+    <a class="back-top" href="#overview">Back to top <svg class="icon"><use href="#i-up"/></svg></a>
+  </footer>
+  <dialog id="scene-dialog" aria-labelledby="scene-title" class="lightbox">
+    <div class="dialog-head">
+      <div class="scene-caption"><h2 id="scene-title"></h2><span id="scene-index" class="page-count"></span></div>
+      <div class="scene-nav">
+        <button type="button" class="round" aria-label="Previous scene" id="scene-prev"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button type="button" class="round" aria-label="Next scene" id="scene-next"><svg class="icon"><use href="#i-right"/></svg></button>
+        <button type="button" class="round close" aria-label="Close viewer" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <div class="viewer-main">
+        <div id="big-compare" class="compare">
+          <canvas width="768" height="448" aria-label="Synchronized output comparison"></canvas>
+          <span class="tag tag-left">PCA</span><span class="tag tag-right">Video</span>
+          <div class="seam" aria-hidden="true"><span><svg class="icon"><use href="#i-chevrons"/></svg></span></div>
+          <input class="split-input" type="range" min="0" max="100" value="50" aria-label="Original view percentage">
+        </div>
+        <div class="transport"></div>
+      </div>
+      <aside class="options">
+        <div class="viewer-views">
+          <h3>View</h3>
+          <div class="segmented" role="group" aria-label="Comparison mode">
+            <button type="button" data-view="split" aria-pressed="true"><svg class="icon"><use href="#i-split"/></svg>Split</button>
+            <button type="button" data-view="lens" aria-pressed="false"><svg class="icon"><use href="#i-lens"/></svg>Lens</button>
+            <button type="button" data-view="single" aria-pressed="false"><svg class="icon"><use href="#i-single"/></svg>Full</button>
+          </div>
+        </div>
+        <div><h3 id="option-title">Output</h3><div id="track-list" class="tracks" role="group" aria-labelledby="option-title"></div></div>
+        <div id="scene-hint" aria-live="polite"></div>
+        <div id="time-blocks"><h3>Time slices <span id="detail-step"></span></h3><div id="slice-list" role="group" aria-label="Seek to state slice"></div></div>
+      </aside>
+    </div>
+    <details class="scene-prompt">
+      <summary><span id="prompt-type">Text prompt</span><svg class="icon"><use href="#i-down"/></svg></summary>
+      <p id="scene-prompt"></p>
+    </details>
+  </dialog>
+  <dialog id="cloud-dialog" class="dark" aria-labelledby="cloud-title">
+    <div class="dialog-head">
+      <div class="scene-caption"><h2 id="cloud-title">Calculus class</h2><span id="cloud-index" class="page-count"></span></div>
+      <div class="scene-nav">
+        <button class="round" type="button" id="cloud-prev" aria-label="Previous point cloud"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button class="round" type="button" id="cloud-next" aria-label="Next point cloud"><svg class="icon"><use href="#i-right"/></svg></button>
+        <button class="round close" type="button" aria-label="Close point cloud" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div id="cloud-player">
+      <div class="cloud-options" role="group" aria-label="Point colors">
+        <button type="button" data-color="rgb" aria-pressed="true">RGB</button>
+        <button type="button" data-color="depth" aria-pressed="false">Depth</button>
+        <button type="button" data-color="vos" aria-pressed="false">Segmentation</button>
+        <button type="button" data-color="raft" aria-pressed="false">Optical flow</button>
+        <button type="button" data-color="densepose" aria-pressed="false">DensePose</button>
+        <button type="button" data-color="skeleton" aria-pressed="false">Skeleton</button>
+      </div>
+      <div class="cloud-panel" id="cloud-panel">
+        <canvas id="cloud-view" width="1248" height="728" tabindex="0" role="img" aria-label="Dynamic point cloud. Drag or use the arrow keys to change the viewpoint. Home resets the view."></canvas>
+        <canvas id="cloud-recording" width="576" height="336" role="img" aria-label="Recorded camera movement" hidden></canvas>
+        <span id="cloud-status" role="status"></span>
+        <div class="cloud-foot">
+          <span id="cloud-info" class="cloud-readout"></span>
+          <div class="camera-controls">
+            <label>Zoom <input type="range" min="55" max="185" value="104" id="cloud-zoom" aria-label="Camera zoom"></label>
+            <button type="button" class="glass" id="reset-view" title="Reset camera" aria-label="Reset camera"><svg class="icon"><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="transport"></div>
+    </div>
+    <p id="cloud-hint">Drag to change the viewpoint. Double-click for a front view.</p>
+  </dialog>
+  <dialog id="film" class="film dark" aria-labelledby="film-title">
+    <div class="dialog-head">
+      <div class="scene-caption"><h2 id="film-title">WorldFlow</h2><span>States Before Pixels</span></div>
+      <button type="button" class="round close" aria-label="Close video" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

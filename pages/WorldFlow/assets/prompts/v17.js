@@ -1,0 +1,1 @@
+window.worldflow.prompts["v17"] = ["A sleek black cat with piercing green eyes sits poised on a wooden fence in a sunlit garden, its tail flicking. Nearby, a vibrant blue jay perches on a blooming cherry blossom branch, its feathers shimmering in the sunlight. The cat’s gaze is fixed on the bird. The garden features colorful flowers and lush greenery."];
