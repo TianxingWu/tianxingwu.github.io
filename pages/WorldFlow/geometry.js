@@ -241,6 +241,8 @@
     if(toy.open && !plots[0].hasAttribute('src') && !result.hasAttribute('aria-busy'))
       chooseDimension(slider.valueAsNumber);
   };
-  toy.addEventListener('toggle',loadFirstRow);
-  loadFirstRow();
+  WF.onView(toy,()=>{
+    toy.addEventListener('toggle',loadFirstRow);
+    loadFirstRow();
+  });
 })();
