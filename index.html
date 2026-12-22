@@ -13,14 +13,15 @@
   </head>
 
   <body>
-    <table style="width:100%;max-width:900px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto">
+    <table style="width:100%;max-width:1020px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto">
       <tr style="padding:0px">
         <td style="padding:0px">
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto"><tbody>
-            <tr style="padding:0px">
+            <tr class="profile" style="padding:0px">
               <td style="padding:2.5%;width:65%;vertical-align:middle">
+                <p class="mobile-photo"><img alt="profile photo" src="images/me.jpg"></p>
                 <p class="name" style="text-align: center;">
-                  Tianxing Wu
+                  Tianxing Wu (吴天行)
                 </p>
                 <p>
                   I am a PhD student at <a href="https://www.mmlab-ntu.com/">MMLab@NTU</a>, <a href="https://www.ntu.edu.sg">Nanyang Technological University</a>, supervised by <a href="https://liuziwei7.github.io/">Prof. Ziwei Liu</a>. Previously, I obtained my M.S. degree from School of Electrical and Electronic Engineering, Nanyang Technological University, and my B.Eng. degree from College of Automation, Harbin Engineering University.
@@ -29,17 +30,18 @@
                   My research interest lies in Video &amp; World Models, Multimodal Generative Models and Representation Learning.
                 </p>
                 <p>
-                  I am currently a Research Intern at <strong>Kling AI</strong>, working with <a href="https://www.xtao.website/">Xin Tao</a> on video generation pretraining and visual representations.
+                  I am currently a Research Intern at <strong>KlingAI Research</strong>, working with <a href="https://www.xtao.website/">Xin Tao</a> on video generation pretraining and visual representations.
                 </p>
+                <p style="color: #c0392b; font-weight: 700;">I am open to full-time opportunities in 2027.</p>
                 <p style="text-align:center">
                   <a href="mailto:tianxing001@e.ntu.edu.sg">Email</a> &nbsp;/&nbsp;
                   <a href="https://scholar.google.com/citations?user=CE8KY0MAAAAJ">Google Scholar</a> &nbsp;/&nbsp;
-                  <a href="https://twitter.com/_tianxing">Twitter</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/TianxingWu/">GitHub</a>
+                  <a href="https://github.com/TianxingWu/">GitHub</a> &nbsp;/&nbsp;
+                  <a href="https://twitter.com/_tianxing">Twitter</a>
                 </p>
               </td>
               <td style="padding:2.5%;width:35%;max-width:35%;">
-                <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%" alt="profile photo" src="images/me.jpg">
+                <img style="width:100%;max-width:100%;object-fit: cover; border-radius: 0" alt="profile photo" src="images/me.jpg">
               </td>
             </tr>
           </tbody></table>
@@ -49,10 +51,11 @@
             <td style="width:100%;vertical-align:middle">
               <h2>News</h2>
               <ul>
+                <li>[2026-12] One paper accepted to <a href="https://iclr.cc/Conferences/2027">ICLR 2027</a>.</li>
                 <li>
-                  [2026-06] I joined Kling AI as a Research Intern.
+                  [2026-06] I joined KlingAI Research as a Research Intern.
                 </li>
-                <li>
+                <!--<li>
                   [2025] Three papers were published in <a href="https://link.springer.com/journal/11263">IJCV</a>.
                 </li>
                 <li>
@@ -66,7 +69,7 @@
                 </li>
                 <li>
                   [2024-01] One paper accepted to <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34">TPAMI</a>.
-                </li>
+                </li>-->
                 <!-- <details>
                   <summary>Older News & Activities</summary>
                   <ul>
@@ -81,12 +84,25 @@
           </tbody></table>
           
 
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <table class="publications" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:20px;width:100%;vertical-align:middle" colspan="2">
                 <h2>Publications</h2>
               </td>
             </tr>
+            <tr>
+              <td style="padding:20px;width:20%;vertical-align:middle"><video src="images/worldflow-astronaut-clean.mov" width="240" autoplay muted loop playsinline aria-label="WorldFlow astronaut teaser"></video></td>
+              <td style="padding:20px;width:80%;vertical-align:middle">
+              <a href="https://tianxingwu.github.io/pages/WorldFlow/"><span class="papertitle">States Before Pixels: Large-scale Text-to-Video Generation in Representation Space</span></a>
+              <br>
+              <strong>Tianxing Wu</strong>, <a href="https://yuanzheng.ci/">Yuanzheng Ci</a>, <a href="https://kxding.github.io/">Kaixin Ding</a>, <a href="https://www.xtao.website/">Xin Tao</a>, Pengfei Wan, <a href="https://liuziwei7.github.io/">Ziwei Liu</a>
+              <br>
+              <em>ICLR</em>, 2027
+              <br>
+              <a href="https://tianxingwu.github.io/pages/WorldFlow/">project page</a> / <a href="https://arxiv.org/abs/2612.35523">arXiv</a> / <a href="https://tianxingwu.github.io/pages/WorldFlow/#video">video</a> / <a href="https://github.com/KlingAIResearch/WorldFlow">code</a>
+              <p>We propose WorldFlow, a new text-to-video paradigm that generates world states in native V-JEPA 2.1 representation space that capture scene structure and motion. A second model then renders the appearance of this state in VAE latent space.</p>
+            </td>
+          </tr>
             <tr>
               <td style="padding:20px;width:20%;vertical-align:middle">
                 <img src='images/lavie.gif' width="240">
@@ -386,7 +402,7 @@
               <h2>Academic Services</h2>
               <ul>
                 <li>
-                  Conference Reviewer: CVPR'23/24, ICCV'23, ECCV'24, NeurIPS'22/23/24, ICLR'23, SIGGRAPH Asia'24, WACV'23
+                  Conference Reviewer: CVPR'23/24/25, ICCV'23/25, ECCV'24, NeurIPS'22/23/24/25, ICLR'23/27, SIGGRAPH Asia'24/25, WACV'23, AAAI'27
                 </li>
                 <li>
                   Journal Reviewer: IJCV, IET-CV
@@ -407,6 +423,7 @@
                 <li>
                   Teaching Assistant: SC2001/CE2101/CZ2101 Algorithm Design &amp; Analysis, NTU, 2024 Spring
                 </li>
+                <li>Teaching Assistant: SC3000/CZ3005 Artificial Intelligence, NTU, 2025 Fall</li>
               </ul>
             </td>
             </tr>
