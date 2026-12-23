@@ -77,7 +77,9 @@ h1{font-size:clamp(82px,7.75vw,122px);letter-spacing:-.078em;line-height:1.04;co
 h1 span{letter-spacing:-.075em}
 .paper-title{margin-top:13px;line-height:1.22;text-wrap:balance}
 .paper-title>span{display:block;margin-top:8px;font-size:clamp(19px,1.64vw,26px);letter-spacing:-.029em;color:#44535f;line-height:1.35}
-.byline{margin:clamp(24px,3.1svh,38px) auto 0}
+.venue{display:flex;align-items:center;justify-content:center;gap:.85em;margin-block:clamp(12px,1.65svh,20px);font-size:clamp(18px,1.45vw,23px);font-weight:700;line-height:1.2;letter-spacing:.06em;color:var(--teal)}
+.venue::before,.venue::after{content:"";width:3.4em;height:1px;background:linear-gradient(90deg,transparent,#67ada1)}
+.venue::after{transform:scaleX(-1)}
 .authors,.affiliations{display:flex;justify-content:center;flex-wrap:wrap;line-height:1.35}
 .authors{font-size:clamp(16px,1.24vw,19px);gap:7px clamp(16px,1.53vw,25px);letter-spacing:-.025em}
 .authors,.authors a{color:var(--teal)}
@@ -206,7 +208,6 @@ input[type=range]:not(.split-input)::-moz-range-thumb{height:12px;width:12px;bac
   h1{font-size:clamp(78px,7.05vw,94px)}
   .paper-title{margin-top:9px}
   .paper-title>span{font-size:21px;margin-top:5px}
-  .byline{margin-top:18px}
   .affiliations{margin-top:8px}
   .hero-links{margin-top:18px}
   .hero-links .button{height:42px}
@@ -229,7 +230,6 @@ input[type=range]:not(.split-input)::-moz-range-thumb{height:12px;width:12px;bac
   nav a::after{display:none}
   .intro{padding:40px 0 32px}
   .authors{max-width:570px;margin-inline:auto;justify-content:center;gap:8px 20px}
-  .byline{margin-top:22px}
   .affiliations{gap:7px 14px}
   .seam span{width:32px;height:32px}
   .tag-right{right:10px}
@@ -506,7 +506,7 @@ footer .brand{font-size:20px;gap:8px}
 
 /* The primary figure is text → native representation → rendered video. */
 h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.066em}
-.intro{padding-block:clamp(34px,calc(16svh - 100px),86px) clamp(30px,calc(10svh - 54px),65px)}
+.intro{padding-block:clamp(34px,calc(16svh - 113px),86px) clamp(30px,calc(10svh - 63px),65px)}
 .paper-title{margin-top:13px}
 .paper-title>span{font-size:clamp(21px,1.82vw,29px);margin:0}
 .stream{width:clamp(170px,calc(50% - 273px),730px);opacity:.85}
@@ -536,11 +536,10 @@ h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.0
   .film-tools .transport{border-left:1px solid #ffffff2c;margin-left:216px;padding-left:22px}
   .film-tools .transport output{font-size:12px}
 }
-@media(min-width:851px) and (max-height:835px){
-  #teaser{max-width:clamp(960px,160svh,1200px)}
+@media(min-width:851px) and (max-height:790px){
+  #teaser{max-width:clamp(953px,calc(270svh - 920px),1200px)}
 }
 @media(min-width:851px) and (max-height:745px){
-  #teaser{max-width:clamp(953px,149svh,1096px)}
   .flow-prompt q{font-size:17px}
   .flow-stage h2{font-size:20px}
 }
@@ -587,8 +586,9 @@ h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.0
 #slice-list button[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:1px;opacity:1}
 #detail-step{margin-left:3px;font:13px/1 var(--mono);color:var(--teal)}
 @media(min-width:901px) and (max-height:790px){
- .intro{padding-block:22px 18px}
- .byline,.hero-links{margin-top:16px}
+ .intro{padding-block:14px 16px}
+ .venue{font-size:18px;margin-block:9px 10px}
+ .hero-links{margin-top:14px}
  h1,h1 span{font-size:clamp(64px,6vw,85px)}
  .paper-title{margin-top:8px}
  .paper-title>span{font-size:22px}
@@ -600,9 +600,10 @@ h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.0
 @media(min-width:851px) and (min-height:791px) and (max-height:920px){
   h1,h1 span{font-size:clamp(68px,min(6.55vw,calc(19svh - 75px)),108px)}
   .paper-title>span{font-size:clamp(21px,min(1.82vw,calc(4svh - 9px)),29px)}
-  .intro{padding-block:clamp(28px,calc(15svh - 91px),50px) clamp(24px,calc(12svh - 72px),41px)}
-  .hero-links{margin-top:clamp(20px,calc(9svh - 51px),33px)}
-  .byline{margin-top:clamp(20px,calc(7svh - 35px),30px)}
+  .intro{padding-block:clamp(16px,calc(15svh - 106px),36px) clamp(14px,calc(12svh - 83px),30px)}
+  .paper-title{margin-top:9px}
+  .hero-links{margin-top:clamp(16px,calc(9svh - 55px),29px)}
+  .venue{margin-block:clamp(11px,calc(3.5svh - 17px),15px)}
   .affiliations{margin-top:clamp(8px,calc(4svh - 24px),13px)}
   .flow-stage{padding-top:clamp(21px,calc(9svh - 51px),32px);padding-bottom:clamp(14px,calc(8svh - 50px),25px)}
   .flow-stage h2{font-size:clamp(18px,min(1.7vw,2.7svh),26px)}
@@ -633,7 +634,8 @@ h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.0
   #slice-list{grid-template-columns:repeat(8,minmax(0,1fr))}
 }
 @media(max-width:680px){
-  .intro{padding-block:40px 30px}
+  .intro{padding-block:28px 24px}
+  .venue{font-size:17px;margin-block:12px}
   h1,h1 span{font-size:clamp(32px,9.15vw,59px);letter-spacing:-.059em;white-space:nowrap}
   .stream{width:21%;opacity:.57;top:6px;height:136px}
   .paper-title{margin-top:12px}
@@ -675,7 +677,8 @@ h1,h1 span{font-size:clamp(68px,6.55vw,108px);line-height:1.1;letter-spacing:-.0
 @media(max-width:400px) and (max-height:735px){
   :root{--mast:50px}
   .intro{padding-block:22px 20px}
-  .byline,.hero-links{margin-top:14px}
+  .venue{margin-block:8px}
+  .hero-links{margin-top:14px}
   .paper-title,.affiliations{margin-top:8px}
   .flow-stage{padding-block:14px 10px}
   .flow-prompt{padding-bottom:15px}
